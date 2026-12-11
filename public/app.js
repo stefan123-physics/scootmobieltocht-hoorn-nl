@@ -1156,7 +1156,7 @@ function loadMusic() {
   f.className = "music-player";
   f.title = t("music.title");
   f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-  f.src = "https://open.spotify.com/embed/artist/7iR5h6yGnTiswjsmj624Rq";
+  f.src = "https://open.spotify.com/embed/track/2P4OICZRVAQcYAV2JReRfj";
   $("musicBox").replaceChildren(f);
   $("musicMore").hidden = false;
   f.focus();
