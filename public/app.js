@@ -1149,6 +1149,18 @@ $("speak").addEventListener("click", () => {
   synth.speak(u);
 });
 
+// ---------- music: the Spotify player, loaded only on request ----------
+$("musicLoad").addEventListener("click", () => {
+  if (!navigator.onLine) { $("musicHint").textContent = t("music.offline"); return; }
+  const f = document.createElement("iframe");
+  f.className = "music-player";
+  f.title = t("music.title");
+  f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+  f.src = "https://open.spotify.com/embed/artist/7iR5h6yGnTiswjsmj624Rq";
+  $("musicBox").replaceChildren(f);
+  f.focus();
+});
+
 // ---------- footer: dates that keep themselves up to date ----------
 function showDates() {
   const y = new Date().getFullYear();
