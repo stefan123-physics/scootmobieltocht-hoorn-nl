@@ -37,6 +37,8 @@ const D = {
     "presets.legend": "Rondritten", "saved.legend": "Mijn routes", recent: "Recent", "layers.legend": "Op de kaart",
     "status.loading": "Kaart en wegennet laden…",
     "music.legend": "Muziek van Jan Smit", "music.hint": "De speler komt van Spotify. Als je hem laadt, krijgt Spotify je IP-adres en kan het cookies plaatsen.",
+    "music.loginHint": "Hoor je alleen korte stukjes? Log in bij Spotify en kom hier terug. Lukt het niet, open dan Spotify zelf.",
+    "music.login": "Inloggen bij Spotify", "music.open": "Openen in Spotify",
     "music.load": "Spotify-speler laden", "music.title": "Spotify-speler: Jan Smit", "music.offline": "Je bent offline. Muziek werkt alleen met internet.",
     "footer.check": "Controleer de route ter plekke; de kaart kan afwijken van de werkelijkheid.",
     sources: "Bronnen en dank",

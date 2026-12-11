@@ -216,6 +216,14 @@
             <button type="button" id="musicLoad" class="ghost" aria-describedby="musicHint"><svg class="ic teal" aria-hidden="true" focusable="false"><use href="#i-play"/></svg> <span data-i18n="music.load"></span></button>
           </div>
         </div>
+        <!-- Shown with the player. Signing in happens on Spotify's own page; coming back reloads the player. -->
+        <div id="musicMore" hidden>
+          <p class="hint" data-i18n="music.loginHint"></p>
+          <div class="row">
+            <a id="musicLogin" class="btnlink" href="https://accounts.spotify.com/login?continue=https%3A%2F%2Fopen.spotify.com%2Fartist%2F7iR5h6yGnTiswjsmj624Rq" target="_blank" rel="noopener" data-i18n="music.login"></a>
+            <a class="btnlink" href="https://open.spotify.com/artist/7iR5h6yGnTiswjsmj624Rq" target="_blank" rel="noopener" data-i18n="music.open"></a>
+          </div>
+        </div>
       </fieldset>
     </div>
     <p id="status" class="status" role="status" data-i18n="status.loading"></p>

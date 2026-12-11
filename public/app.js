@@ -1150,7 +1150,7 @@ $("speak").addEventListener("click", () => {
 });
 
 // ---------- music: the Spotify player, loaded only on request ----------
-$("musicLoad").addEventListener("click", () => {
+function loadMusic() {
   if (!navigator.onLine) { $("musicHint").textContent = t("music.offline"); return; }
   const f = document.createElement("iframe");
   f.className = "music-player";
@@ -1158,7 +1158,17 @@ $("musicLoad").addEventListener("click", () => {
   f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
   f.src = "https://open.spotify.com/embed/artist/7iR5h6yGnTiswjsmj624Rq";
   $("musicBox").replaceChildren(f);
+  $("musicMore").hidden = false;
   f.focus();
+}
+$("musicLoad").addEventListener("click", loadMusic);
+// Back from Spotify's login page: load the player afresh, so it notices the login.
+let musicLogin = false;
+$("musicLogin").addEventListener("click", () => { musicLogin = true; });
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || !musicLogin || !navigator.onLine) return;
+  musicLogin = false;
+  loadMusic();
 });
 
 // ---------- footer: dates that keep themselves up to date ----------
