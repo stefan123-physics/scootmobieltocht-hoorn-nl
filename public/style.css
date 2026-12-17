@@ -476,10 +476,16 @@ dialog.photo[open] { display: grid; grid-template: auto minmax(0, 1fr) auto / mi
 .photo-zoom [aria-disabled="true"] { opacity: .45; cursor: default; }
 .photo-nav p { margin: 0; text-align: center; font-size: 1.125rem; font-weight: 800; }
 /* The photo fits inside the stage; zooming and dragging stay within it (touch-action: our own gestures). */
-.photo-stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-height: 0; overflow: hidden; background: #1d1a16; touch-action: none; cursor: zoom-in; user-select: none; -webkit-user-select: none; }
+.photo-stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-height: 0; overflow: hidden; touch-action: none; cursor: zoom-in; user-select: none; -webkit-user-select: none; }
 .photo-stage.zoomed { cursor: grab; }
 .photo-stage.zoomed:active { cursor: grabbing; }
 .photo-stage img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; -webkit-touch-callout: none; }
+/* Upright phone: the window is as tall as the photo, so there are no empty bars. It sits at the bottom,
+   so the buttons to the previous and next photo stay in the same place. */
+@media (max-width: 760px) and (orientation: portrait) {
+  dialog.photo { height: fit-content; max-height: calc(100dvh - 24px); margin: auto auto 12px; }
+  dialog.photo[open] { grid-template-rows: auto min(calc(100dvh - 176px), calc((100vw - 26px) / var(--ratio, 1))) auto; }
+}
 /* Phone on its side: the buttons go next to the photo, so it keeps the full height. */
 @media (max-height: 500px) and (orientation: landscape) {
   dialog.photo[open] { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 200px; }

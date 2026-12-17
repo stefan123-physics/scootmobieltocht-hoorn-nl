@@ -102,6 +102,7 @@ export function setupPhotos() {
   const show = (i) => {
     at = (i + PHOTOS.length) % PHOTOS.length;
     const p = PHOTOS[at], img = $("photoImg");
+    $("photo").style.setProperty("--ratio", p.w / p.h);
     img.width = p.w; img.height = p.h;
     view.reset();
     img.src = p.src;
