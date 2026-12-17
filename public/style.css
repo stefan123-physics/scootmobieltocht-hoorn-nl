@@ -468,10 +468,29 @@ fieldset.grid2 { grid-template-columns: 1fr; }
 .photo-row button { flex: 1 1 0; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--line); }
 .photo-row img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
 .photo-row button:hover img { transform: scale(1.03); }
-dialog.photo { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); overflow: hidden; }
+dialog.photo { width: min(960px, calc(100vw - 24px)); height: calc(100dvh - 24px); max-width: none; max-height: none; overflow: hidden; }
+dialog.photo[open] { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
 .photo-head, .photo-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; }
-.photo-head p { margin: 0; color: var(--muted); font-weight: 700; }
+.photo-head p { margin: 0 auto 0 0; color: var(--muted); font-weight: 700; }
+.photo-zoom { display: flex; gap: 8px; }
+.photo-zoom [aria-disabled="true"] { opacity: .45; cursor: default; }
 .photo-nav p { margin: 0; text-align: center; font-size: 1.125rem; font-weight: 800; }
-/* 176px leaves room for the bars above and below the photo. */
-.photo > img { display: block; width: auto; height: auto; max-width: calc(100vw - 26px); max-height: calc(100dvh - 176px); margin: 0 auto; }
+/* The photo fits inside the stage; zooming and dragging stay within it (touch-action: our own gestures). */
+.photo-stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-height: 0; overflow: hidden; background: #1d1a16; touch-action: none; cursor: zoom-in; user-select: none; -webkit-user-select: none; }
+.photo-stage.zoomed { cursor: grab; }
+.photo-stage.zoomed:active { cursor: grabbing; }
+.photo-stage img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; -webkit-touch-callout: none; }
+/* Phone on its side: the buttons go next to the photo, so it keeps the full height. */
+@media (max-height: 500px) and (orientation: landscape) {
+  dialog.photo[open] { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 200px; }
+  .photo-stage { grid-row: 1 / 3; grid-column: 1; }
+  .photo-head { grid-area: 1 / 2; flex-wrap: wrap; }
+  .photo-head p { order: 1; width: 100%; }
+  .photo-nav { grid-area: 2 / 2; flex-wrap: wrap; align-content: end; }
+  .photo-nav p { order: -1; width: 100%; }
+}
 @media (prefers-reduced-motion: reduce) { .photo-row img { transition: none; } .photo-row button:hover img { transform: none; } }
+
+/* Narrow side panel (tablet): "aankomsttijd" must stay on one line. */
+.stats { container-type: inline-size; }
+@container (max-width: 320px) { .stats small { font-size: clamp(0.75rem, 4.3cqi, 0.875rem); letter-spacing: -.02em; } }
