@@ -1184,12 +1184,48 @@ function showDates() {
 $("plan").addEventListener("submit", (e) => e.preventDefault());
 
 $("style").addEventListener("change", () => setStyle($("style").value));
+let shownStyle = STYLES[savedStyle];
+// MapLibre empties the map before it fetches another style, which looks as if the site starts loading again.
+// So a still picture of the old map stays on top until the new one is drawn (or the rider touches the map).
+let dropHeld = null;
+function holdMap() {
+  if (map === noMap || dropHeld) return; // a second switch in a row: the first picture is still there
+  const canvas = map.getCanvas();
+  const still = document.createElement("canvas");
+  still.className = "map-still";
+  still.width = canvas.width; still.height = canvas.height;
+  // The drawing can only be copied right after it is made.
+  map.once("render", () => still.getContext("2d").drawImage(canvas, 0, 0));
+  map.redraw();
+  canvas.after(still);
+  const box = map.getContainer();
+  const timer = setTimeout(() => dropHeld?.(), 6000); // slow or no internet
+  dropHeld = () => {
+    dropHeld = null;
+    clearTimeout(timer);
+    map.off("idle", done);
+    box.removeEventListener("pointerdown", drop, true);
+    box.removeEventListener("wheel", drop, true);
+    still.classList.add("gone");
+    setTimeout(() => still.remove(), reduceMotion ? 0 : 300);
+  };
+  const drop = () => dropHeld?.();
+  const done = () => map.isStyleLoaded() && map.getSource("route") && drop();
+  map.on("idle", done);
+  box.addEventListener("pointerdown", drop, true);
+  box.addEventListener("wheel", drop, { capture: true, passive: true });
+}
 function setStyle(v) {
   $("style").value = v;
   safeSet("style", v);
   applyTheme(v);
   stopFollow();
-  map.setStyle(STYLES[v], { diff: false }); // full reload, so "style.load" fires and our layers come back
+  if (STYLES[v] === shownStyle && map.isStyleLoaded()) apply3D(v); // "Kleur" in 2D and 3D is one map
+  else {
+    holdMap();
+    shownStyle = STYLES[v];
+    map.setStyle(shownStyle, { diff: false }); // a fresh style, so "style.load" fires and our layers come back
+  }
   map.easeTo({ pitch: is3D(v) ? 45 : 0, duration: reduceMotion ? 0 : 600 });
 }
 function applyTheme(v) { document.documentElement.dataset.theme = DARK_STYLES.has(v) ? "dark" : "light"; }
@@ -1356,7 +1392,9 @@ showOnline();
 // Updates: an installed app can stay open in the background for days, so coming back to it asks the server
 // for a new version. Once one has taken over, the page reloads, unless the rider is busy with something
 // (then a tap on the message does it, or the next time they come back). The route is in the URL, so it stays.
-let updateWaiting = false;
+// Files come from the server first (sw.js), so a page that was only just opened is already the new version
+// and needs no reload: that would show the loading screen a second time, in the middle of planning.
+let updateWaiting = false, cameBack = false;
 const busy = () => follower.running || moving !== null || !!document.querySelector("dialog[open]") ||
   window.speechSynthesis?.speaking || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
 function applyUpdate() {
@@ -1370,11 +1408,11 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) return;
       if (updateWaiting) applyUpdate();
-      else reg.update().catch(() => { /* offline */ });
+      else cameBack = true, reg.update().catch(() => { /* offline */ });
     });
   }).catch(() => { /* site still works, just not offline */ });
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!hadOld || updateWaiting) return;
+    if (!hadOld || updateWaiting || !cameBack) return;
     updateWaiting = true;
     applyUpdate();
   });

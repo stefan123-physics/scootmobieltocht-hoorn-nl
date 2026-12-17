@@ -462,6 +462,11 @@ input[type="radio"] { width: 22px; height: 22px; accent-color: var(--accent); fl
 /* "Mijn scootmobiel": the two choices under each other, so their text always fits. */
 fieldset.grid2 { grid-template-columns: 1fr; }
 
+/* Picture of the old map while another map style loads (holdMap in app.js) */
+.map-still { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .3s; }
+.map-still.gone { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .map-still { transition: none; } }
+
 /* ---------- photos ---------- */
 .photo-wall, .photo-row { display: flex; gap: 8px; }
 .photo-wall { flex-direction: column; }
