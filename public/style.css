@@ -149,6 +149,7 @@ select, input[type="search"], input[type="text"] {
   font: inherit; font-size: 1.0625rem; color: var(--ink); background: var(--bg);
   border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; min-height: var(--target); width: 100%;
 }
+select { text-overflow: ellipsis; }
 select:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 
 /* ---------- buttons ---------- */
@@ -264,7 +265,9 @@ details.sources > summary::after { display: none; }
 
 /* Map style picker at the top of the panel, under the title. */
 .stylepick { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 12px; color: var(--ink); font-weight: 800; font-size: 1rem; }
-.stylepick span { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.stylepick span { display: inline-flex; align-items: center; gap: 6px; }
+/* The label gets its own line, so the list is as wide as the panel and its text always fits. */
+.stylepick > span { flex: 1 1 100%; }
 .stylepick select { flex: 1 1 11rem; min-width: 0; background: color-mix(in srgb, var(--card) 80%, transparent); font-weight: 700; }
 
 /* ---------- dialogs ---------- */
@@ -426,7 +429,6 @@ kbd { font: 700 0.875rem ui-monospace, monospace; border: 1px solid var(--line);
 @media (max-width: 360px) {
   .help-btn { padding: 0; width: var(--target); height: var(--target); justify-content: center; }
   .help-btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .stylepick > span { flex: 1 1 100%; }
   .sheet-size { gap: 4px; }
   .sheet-size button.icon { width: 44px; height: 44px; min-height: 44px; }
   .stop { grid-template-columns: 26px minmax(0, 1fr) 44px; gap: 6px; }
