@@ -461,3 +461,17 @@ input[type="radio"] { width: 22px; height: 22px; accent-color: var(--accent); fl
 
 /* "Mijn scootmobiel": the two choices under each other, so their text always fits. */
 fieldset.grid2 { grid-template-columns: 1fr; }
+
+/* ---------- photos ---------- */
+.photo-wall, .photo-row { display: flex; gap: 8px; }
+.photo-wall { flex-direction: column; }
+.photo-row button { flex: 1 1 0; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--line); }
+.photo-row img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+.photo-row button:hover img { transform: scale(1.03); }
+dialog.photo { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); overflow: hidden; }
+.photo-head, .photo-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; }
+.photo-head p { margin: 0; color: var(--muted); font-weight: 700; }
+.photo-nav p { margin: 0; text-align: center; font-size: 1.125rem; font-weight: 800; }
+/* 176px leaves room for the bars above and below the photo. */
+.photo > img { display: block; width: auto; height: auto; max-width: calc(100vw - 26px); max-height: calc(100dvh - 176px); margin: 0 auto; }
+@media (prefers-reduced-motion: reduce) { .photo-row img { transition: none; } .photo-row button:hover img { transform: none; } }
