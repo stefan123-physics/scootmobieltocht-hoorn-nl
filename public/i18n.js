@@ -40,7 +40,7 @@ const D = {
     "photos.open": "Bekijk groot: {name}", "photos.count": "Foto {n} van {total}", "photos.close": "Foto sluiten", "photos.in": "Inzoomen", "photos.out": "Uitzoomen", "photos.prev": "Vorige foto", "photos.next": "Volgende foto",
     "photo.tafel": "Samen aan tafel", "photo.tafel.alt": "Vijf mensen rond een ronde tafel met mandarijnen en lekkers.",
     "photo.slingers": "Bloemen en slingers", "photo.slingers.alt": "Een vrouw met een bos bloemen en een man met een oranje met paarse sjaal, onder vrolijke slingers.",
-    "photo.rozen": "Gele rozen", "photo.rozen.alt": "Een vrouw in een rolstoel met een bos gele rozen. Een man slaat zijn arm om haar heen.",
+    "photo.bloemen": "Gele bloemen", "photo.bloemen.alt": "Een vrouw in een rolstoel met een bos gele bloemen. Een man slaat zijn arm om haar heen.",
     "photo.terras": "Samen op het terras", "photo.terras.alt": "Zes mensen aan tafel op een zonnig terras, met scootmobielen achter hen.",
     "music.legend": "Muziek voor onderweg", "music.hint": "Avicii – Waiting For Love. De speler komt van Spotify. Als je hem laadt, krijgt Spotify je IP-adres en kan het cookies plaatsen.",
     "music.loginHint": "Hoor je alleen korte stukjes? Log in bij Spotify en kom hier terug. Lukt het niet, open dan Spotify zelf.",

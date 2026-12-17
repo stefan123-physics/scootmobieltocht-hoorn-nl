@@ -8,7 +8,7 @@ const ROWS = [
   [
     { id: "slingers", src: "img/fotos/bloemen-en-slingers.webp", w: 737, h: 1600 },
     { id: "terras", src: "img/fotos/op-het-terras.webp", w: 1200, h: 1600 },
-    { id: "rozen", src: "img/fotos/gele-rozen.webp", w: 721, h: 1600 },
+    { id: "bloemen", src: "img/fotos/gele-bloemen.webp", w: 721, h: 1600 },
   ],
 ];
 const PHOTOS = ROWS.flat();
