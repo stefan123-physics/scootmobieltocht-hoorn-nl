@@ -3,6 +3,7 @@ import { CATS, MINZOOM, icon, describe, distToLine, catLabel, catOne } from "./p
 import { getWeather, headwind, beaufort, dirIndex, bestDeparture } from "./weather.js";
 import { createFollower } from "./follow.js";
 import { saved } from "./saved.js";
+import { setupPhotos } from "./photos.js";
 import { forSpeech, dual, dualText, spokenText } from "./speech.js";
 import { t, setLang, getLang, locale, applyStatic, num, fmtLen, fmtDur, dict } from "./i18n.js";
 
@@ -1253,6 +1254,7 @@ setTimeout(labelMapControls, 0);
 $("letterKeys").checked = safeGet("letterKeys") !== "off";
 $("letterKeys").addEventListener("change", () => safeSet("letterKeys", $("letterKeys").checked ? "on" : "off"));
 $("helpBtn").addEventListener("click", () => $("help").showModal());
+setupPhotos();
 
 // ---------- help: install steps for this phone ----------
 // Chrome on Android offers a real install prompt; elsewhere the help shows the steps for this kind of phone.
@@ -1292,7 +1294,7 @@ addEventListener("appinstalled", installedView);
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") { if (follower.running) stopFollow(); popup?.remove(); if (moving !== null) pickStop(moving); return; }
-  if (e.ctrlKey || e.metaKey || e.altKey || $("help").open || $("picker").open) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || $("help").open || $("picker").open || $("photo").open) return;
   if (e.target instanceof Element && e.target.closest("input, select, textarea, [contenteditable]")) return;
   if (e.key === "?") { e.preventDefault(); $("help").showModal(); return; }
   if (e.key === "/") { e.preventDefault(); openPicker(0, $("stopList").querySelector(".stop-pick")); return; }

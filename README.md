@@ -100,6 +100,7 @@ Wil je een groter gebied? Pas de tegels in `fetch-osm.sh` en `maxBounds` in `pub
 - `public/app.js`: kaart, bediening, routebeschrijving, deellink
 - `public/router.js`: het wegennet laden, klikken naar het dichtstbijzijnde pad snappen, A*, obstakels
 - `public/pois.js`, `weather.js`, `follow.js`, `saved.js`: plekken, wind en weer, Volg route, Mijn routes
+- `public/photos.js`, `public/img/fotos/`: de foto's in het paneel en groot in beeld
 - `public/sw.js`, `manifest.webmanifest`: offline en installeren als app
 - `scripts/build-graph.mjs`: OSM-wegen naar een compacte graaf. Hier staat welke wegen een scootmobiel mag gebruiken
 
