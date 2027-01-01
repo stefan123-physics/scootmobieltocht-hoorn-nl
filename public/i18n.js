@@ -46,6 +46,7 @@ const D = {
     "music.loginHint": "Hoor je alleen korte stukjes? Log in bij Spotify en kom hier terug. Lukt het niet, open dan Spotify zelf.",
     "music.login": "Inloggen bij Spotify", "music.open": "Openen in Spotify",
     "music.load": "Spotify-speler laden", "music.title": "Spotify-speler: Avicii – Waiting For Love", "music.offline": "Je bent offline. Muziek werkt alleen met internet.",
+    "privacy": "Privacyverklaring",
     "footer.check": "Controleer de route ter plekke; de kaart kan afwijken van de werkelijkheid.",
     sources: "Bronnen en dank",
     "sources.text": `Met dank aan: de vrijwilligers van ${OSM} voor de wegen en plekken (© OpenStreetMap-bijdragers${DATE}), ${OFM} en ${OMT} voor de kaartbeelden, ${OMETEO} voor het weerbericht en ${MLIB} voor het tekenen van de kaart. Dit zijn de namen van gratis, open diensten.`,
